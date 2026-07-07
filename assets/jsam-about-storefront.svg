@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="JSAM Collections boutique storefront illustration">
+  <defs>
+    <!-- soft watercolour edge: wobble + bleed -->
+    <filter id="wc" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.1"/>
+    </filter>
+    <filter id="wcSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="6"/>
+    </filter>
+    <!-- paper grain -->
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0 0.29  0 0 0 0.05 0"/>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+    <linearGradient id="paperBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f4ec"/>
+      <stop offset="1" stop-color="#efe7d8"/>
+    </linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ece0"/>
+      <stop offset="1" stop-color="#e7dcc9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc4b2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8f8a7d" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- paper background -->
+  <rect width="1200" height="900" fill="url(#paperBg)"/>
+  <rect width="1200" height="900" fill="#f4f2ea" filter="url(#paper)" opacity="0.9"/>
+
+  <!-- loose watercolour washes behind the shop -->
+  <g filter="url(#wcSoft)" opacity="0.5">
+    <ellipse cx="330" cy="250" rx="240" ry="150" fill="#e7d9c4"/>
+    <ellipse cx="880" cy="230" rx="260" ry="160" fill="#d9c7ad"/>
+    <ellipse cx="600" cy="180" rx="220" ry="120" fill="#cdb79a"/>
+    <ellipse cx="600" cy="760" rx="520" ry="120" fill="#d7c6a8"/>
+  </g>
+
+  <!-- pavement wash -->
+  <rect x="0" y="720" width="1200" height="180" fill="#dccdb4" filter="url(#wc)" opacity="0.75"/>
+
+  <g filter="url(#wc)">
+    <!-- building face -->
+    <rect x="170" y="170" width="860" height="560" fill="url(#facade)"/>
+
+    <!-- signboard -->
+    <rect x="150" y="196" width="900" height="86" rx="4" fill="#2b2a27"/>
+    <rect x="150" y="196" width="900" height="86" rx="4" fill="#3a362f" opacity="0.4"/>
+
+    <!-- awning stripes -->
+    <path d="M150 292 H1050 L1012 372 H188 Z" fill="#8a6f57"/>
+    <g fill="#efe7d8" opacity="0.92">
+      <path d="M188 372 h72 l-9 34 h-72 z"/>
+      <path d="M332 372 h72 l-9 34 h-72 z"/>
+      <path d="M476 372 h72 l-9 34 h-72 z"/>
+      <path d="M620 372 h72 l-9 34 h-72 z"/>
+      <path d="M764 372 h72 l-9 34 h-72 z"/>
+      <path d="M908 372 h72 l-9 34 h-72 z"/>
+    </g>
+
+    <!-- left display window -->
+    <rect x="222" y="430" width="330" height="290" fill="url(#glass)"/>
+    <rect x="222" y="430" width="330" height="290" fill="none" stroke="#6f6353" stroke-width="5"/>
+    <!-- right display window -->
+    <rect x="648" y="430" width="330" height="290" fill="url(#glass)"/>
+    <rect x="648" y="430" width="330" height="290" fill="none" stroke="#6f6353" stroke-width="5"/>
+
+    <!-- entrance door -->
+    <rect x="562" y="470" width="76" height="250" fill="#efe7d8"/>
+    <rect x="562" y="470" width="76" height="250" fill="none" stroke="#6f6353" stroke-width="4"/>
+    <line x1="600" y1="470" x2="600" y2="720" stroke="#6f6353" stroke-width="2"/>
+  </g>
+
+  <!-- mannequins: hijab / abaya / dress silhouettes (soft watercolour) -->
+  <g filter="url(#wc)">
+    <!-- left window: hijab + abaya -->
+    <g fill="#cdbfa7">
+      <circle cx="300" cy="502" r="24"/>
+      <path d="M266 522 q34 -26 68 0 q10 14 6 40 l-4 150 h-72 l-4 -150 q-4 -26 6 -40 z" fill="#b9a98d"/>
+    </g>
+    <g fill="#c2b39a">
+      <circle cx="452" cy="502" r="24"/>
+      <path d="M420 526 q32 -22 64 0 l20 168 h-104 z"/>
+    </g>
+    <!-- right window: dress + hijab -->
+    <g fill="#c7b89f">
+      <circle cx="742" cy="502" r="24"/>
+      <path d="M712 528 q30 -22 60 0 l16 78 l-6 88 h-80 l-6 -88 z"/>
+    </g>
+    <g fill="#b7a98d">
+      <circle cx="898" cy="502" r="24"/>
+      <path d="M864 522 q34 -26 68 0 q10 14 6 40 l-4 150 h-72 l-4 -150 q-4 -26 6 -40 z"/>
+    </g>
+  </g>
+
+  <!-- potted plant outside -->
+  <g filter="url(#wc)">
+    <path d="M1006 700 q-30 -70 -6 -122 q26 34 12 122 z" fill="#7d8a5f"/>
+    <path d="M1024 702 q42 -54 30 -118 q-40 30 -30 118 z" fill="#8b9a6a"/>
+    <path d="M1016 706 q-4 -80 6 -128 q16 60 4 128 z" fill="#6f7d52"/>
+    <path d="M994 700 h58 l-10 46 h-38 z" fill="#a9763f"/>
+  </g>
+
+  <!-- signboard text -->
+  <text x="600" y="242" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="40" font-style="italic" letter-spacing="2" fill="#f4efe4">JSAM Collections</text>
+  <text x="600" y="268" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="7" fill="#d9cdb8">MODEST FASHION · HOUSTON</text>
+
+  <!-- window shadow accents -->
+  <g opacity="0.35" filter="url(#wc)">
+    <rect x="222" y="430" width="330" height="60" fill="#efe7d8"/>
+    <rect x="648" y="430" width="330" height="60" fill="#efe7d8"/>
+  </g>
+</svg>

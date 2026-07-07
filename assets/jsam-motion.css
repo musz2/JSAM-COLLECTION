@@ -1,0 +1,166 @@
+/* ==========================================================================
+   JSAM Collections — premium motion layer (GSAP + ScrollTrigger driven)
+   Structural pre-hide only under html.js-motion (added by JS before paint),
+   so with JS disabled nothing is hidden. reduce-motion + failsafe reveal all.
+   Uses transform + opacity only.
+   ========================================================================== */
+:root{ --m-ease:cubic-bezier(.22,.61,.36,1); }
+
+/* -------------------------------------------------------------------------
+   SCROLL SAFETY — motion must never lock native scrolling.
+
+   Root cause of the homepage lock: the original motion put `overflow-x:hidden`
+   on <html>. On the homepage the theme makes <body> the scroll container
+   (`body{overflow-y:scroll}`) and relies on body→viewport overflow propagation.
+   Any overflow value on <html> (hidden OR clip) breaks that propagation and,
+   together with the theme's <main> (overflow-x:hidden → computed overflow-y:auto,
+   a full-height scroll box), swallows the wheel over the hero.
+
+   Fix: put NO overflow on <html> or <body> (keep native scroll intact), force
+   <main> to stop being a scroll container, and clip the ONLY sideways-sliding
+   motion (`.pdp` detail panels) locally so it can't cause horizontal scroll.
+   ------------------------------------------------------------------------- */
+html, body{ height:auto; min-height:100%; }               /* never lock height */
+main, .main, .main--index, .page, .site-main{             /* homepage <main> */
+  overflow-x:clip !important;    /* clip wide carousels (clip = no scroll box) */
+  overflow-y:visible !important; /* NOT a scroll container → wheel passes through */
+  height:auto !important;
+  min-height:100vh;
+}
+.pdp{ overflow-x:clip; }   /* clip the from-left/from-right panels locally (safe) */
+
+/* progress bar + scroll transforms hint */
+.m-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;background:transparent;pointer-events:none}
+.m-progress__bar{transform-origin:0 50%;transform:scaleX(0);height:100%;
+  background:linear-gradient(90deg,#8a6d3b,#c8a86b);will-change:transform}
+
+/* ---------- hidden start states (only when JS active & motion allowed) ---------- */
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero .eyebrow,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero h1,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero > .wrap > p,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero .hero-actions,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .section-head h2,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .section-head p,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .grid > .card,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .product-item,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .journal-grid > .post,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .pdp > *,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .site-footer,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .contact-grid > *,
+.js-motion:not(.reduce-motion):not(.motion-fallback) #enquiryForm .field,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .m-up{
+  opacity:0;
+}
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero .eyebrow,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero h1,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero > .wrap > p,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .hero .hero-actions,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .grid > .card,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .product-item,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .journal-grid > .post,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .site-footer,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .contact-grid > *,
+.js-motion:not(.reduce-motion):not(.motion-fallback) #enquiryForm .field,
+.js-motion:not(.reduce-motion):not(.motion-fallback) .m-up{
+  transform:translateY(34px);
+}
+.js-motion:not(.reduce-motion):not(.motion-fallback) .section-head h2{
+  transform:translateY(18px);letter-spacing:.16em;
+}
+/* pdp: image side from left, details side from right */
+.js-motion:not(.reduce-motion):not(.motion-fallback) .pdp > *:first-child{ transform:translateX(-42px); }
+.js-motion:not(.reduce-motion):not(.motion-fallback) .pdp > *:last-child{ transform:translateX(42px); }
+
+/* CSS-transition fallback path (used only if GSAP unavailable → html.use-css) */
+.js-motion.use-css .hero .eyebrow,
+.js-motion.use-css .hero h1,
+.js-motion.use-css .hero > .wrap > p,
+.js-motion.use-css .hero .hero-actions,
+.js-motion.use-css .section-head h2,
+.js-motion.use-css .section-head p,
+.js-motion.use-css .grid > .card,
+.js-motion.use-css .product-item,
+.js-motion.use-css .journal-grid > .post,
+.js-motion.use-css .pdp > *,
+.js-motion.use-css .site-footer,
+.js-motion.use-css .contact-grid > *,
+.js-motion.use-css #enquiryForm .field,
+.js-motion.use-css .m-up{
+  transition:opacity .8s var(--m-ease), transform .8s var(--m-ease);
+}
+.js-motion.use-css .is-in{ opacity:1 !important; transform:none !important; letter-spacing:normal !important; }
+
+/* ---------- sticky header shrink / blur on scroll ---------- */
+.js-motion .site-header{ transition:background .4s var(--m-ease), box-shadow .4s var(--m-ease); }
+.js-motion .site-header .header-inner{ transition:height .4s var(--m-ease); }
+.js-motion .site-header.is-stuck{ background:rgba(251,250,246,.95); box-shadow:0 10px 30px -18px rgba(37,36,35,.5); }
+.js-motion .site-header.is-stuck .header-inner{ height:60px; }
+/* index theme sticky header */
+.js-motion sticky-header.is-stuck{ box-shadow:0 10px 30px -18px rgba(0,0,0,.35); }
+
+/* ---------- hover interactions ---------- */
+.product-item{ transition:transform .5s var(--m-ease), box-shadow .5s var(--m-ease); }
+.product-item:hover{ transform:translateY(-6px); }
+.product-item .media,.product-item .product-item__image-media{ overflow:hidden; }
+.product-item img{ transition:transform .8s var(--m-ease); }
+.product-item:hover img{ transform:scale(1.05); }
+
+/* elegant button motion */
+.js-motion .btn{ position:relative; overflow:hidden; }
+.js-motion .btn > span{ position:relative; z-index:1; }
+
+/* elegant underline for text-cta links */
+.js-motion .card__cta{ position:relative; display:inline-block; }
+.js-motion .backlink{ transition:transform .4s var(--m-ease); }
+.js-motion .backlink:hover{ transform:translateX(-4px); }
+
+/* will-change hints for parallax targets */
+.m-parallax{ will-change:transform; }
+
+/* ---------- reduced motion: reveal everything, no transforms ---------- */
+@media (prefers-reduced-motion: reduce){
+  .js-motion .hero > *, .js-motion .section-head h2, .js-motion .section-head p,
+  .js-motion .grid > .card, .js-motion .product-item, .js-motion .journal-grid > .post,
+  .js-motion .pdp > *, .js-motion .site-footer, .js-motion .contact-grid > *,
+  .js-motion #enquiryForm .field, .js-motion .m-up{
+    opacity:1 !important; transform:none !important; letter-spacing:normal !important;
+  }
+  .m-progress{ display:none; }
+  .product-item, .product-item img{ transition:none !important; }
+}
+
+/* keep card hover lift off on small screens (matches base theme) */
+@media (max-width:767px){
+  .product-item:hover{ transform:none; }
+}
+
+/* ==========================================================================
+   Homepage product marquee — continuous right-to-left premium scroll strip.
+   Pure CSS (no CDN). Pauses on hover. Respects reduced motion. overflow lives
+   on the section (never on html/body/main) so page scrolling is unaffected.
+   ========================================================================== */
+.jsam-marquee-section{ padding:clamp(34px,5vw,68px) 0; background:var(--color-beige-light,#f4f2ea); overflow:hidden; }
+.jsam-marquee-section .jsam-marquee__head{ text-align:center; margin:0 auto clamp(22px,3vw,34px); padding:0 20px; }
+.jsam-marquee-section .jsam-marquee__eyebrow{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#8a6d3b; margin:0 0 8px; }
+.jsam-marquee-section .jsam-marquee__title{ font-size:clamp(22px,3.2vw,32px); font-weight:500; margin:0; color:#252423; }
+.jsam-marquee{ position:relative; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+.jsam-marquee__track{ display:flex; gap:clamp(14px,1.6vw,22px); width:max-content;
+  animation:jsam-marquee-scroll 60s linear infinite; will-change:transform; }
+.jsam-marquee:hover .jsam-marquee__track,
+.jsam-marquee:focus-within .jsam-marquee__track{ animation-play-state:paused; }
+@keyframes jsam-marquee-scroll{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
+.jsam-marquee__card{ flex:0 0 auto; width:clamp(150px,20vw,210px); text-decoration:none; color:inherit; }
+.jsam-marquee__media{ aspect-ratio:3/4; overflow:hidden; border-radius:8px; background:#e7e1d5;
+  border:1px solid rgba(37,36,35,.08); }
+.jsam-marquee__media img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--m-ease); display:block; }
+.jsam-marquee__card:hover .jsam-marquee__media img{ transform:scale(1.06); }
+.jsam-marquee__meta{ display:flex; flex-direction:column; gap:3px; padding:12px 4px 0; }
+.jsam-marquee__name{ font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#252423; line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.jsam-marquee__cost{ font-size:13px; color:#5a5751; }
+@media (prefers-reduced-motion: reduce){
+  .jsam-marquee__track{ animation:none; }
+  .jsam-marquee{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}

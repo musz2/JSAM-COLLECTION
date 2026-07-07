@@ -1,0 +1,23 @@
+<svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How to measure guide">
+  <rect width="480" height="480" fill="#F4F2EA"/>
+  <!-- dress / gown silhouette -->
+  <path d="M180 96 q60 34 120 0 l22 40 -34 22 v208 q-70 20 -136 0 V158 l-34 -22 z"
+        fill="none" stroke="#252423" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- neckline -->
+  <path d="M204 104 q36 26 72 0" fill="none" stroke="#252423" stroke-width="2"/>
+  <!-- Bust line -->
+  <line x1="150" y1="190" x2="330" y2="190" stroke="#77726C" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="342" y="194" font-family="Georgia, serif" font-size="16" fill="#77726C">Bust</text>
+  <!-- Waist line -->
+  <line x1="156" y1="252" x2="324" y2="252" stroke="#77726C" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="342" y="256" font-family="Georgia, serif" font-size="16" fill="#77726C">Waist</text>
+  <!-- Hip line -->
+  <line x1="150" y1="316" x2="330" y2="316" stroke="#77726C" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="342" y="320" font-family="Georgia, serif" font-size="16" fill="#77726C">Hip</text>
+  <!-- Length arrow -->
+  <line x1="120" y1="120" x2="120" y2="366" stroke="#252423" stroke-width="1.5"/>
+  <path d="M120 120 l-5 10 h10 z" fill="#252423"/>
+  <path d="M120 366 l-5 -10 h10 z" fill="#252423"/>
+  <text x="70" y="248" font-family="Georgia, serif" font-size="16" fill="#252423" transform="rotate(-90 70 248)">Length</text>
+  <text x="240" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#252423">HOW TO MEASURE</text>
+</svg>

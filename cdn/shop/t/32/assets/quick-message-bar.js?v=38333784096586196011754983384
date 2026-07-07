@@ -1,0 +1,1 @@
+if(!customElements.get("quick-message-bar")){class a extends HTMLElement{constructor(){super();new Swiper(this.querySelector(".swiper-container"),{loop:!0,grabCursor:!1,speed:450,effect:"fade",fadeEffect:{crossFade:!0},autoplay:{delay:5e3,disableOnInteraction:!1,pauseOnMouseEnter:!0}})}}customElements.define("quick-message-bar",a)}

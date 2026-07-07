@@ -1,0 +1,6 @@
+# robots.txt — JSAM Collections
+# JSAM Collections — Premium modest fashion, hijabs, abayas, dresses & accessories.
+# Houston, Texas, USA | WhatsApp +1 (510) 545-8417 | info@jsamcollection.com
+
+User-agent: *
+Allow: /
